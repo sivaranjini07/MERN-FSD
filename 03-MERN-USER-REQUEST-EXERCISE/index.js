@@ -1,5 +1,7 @@
+
+require("dotenv").config();
+
 const express = require("express");
-const dotenv = require("dotenv");
 const cookieParser = require("cookie-parser");
 
 const connectDB = require("./config/db");
@@ -13,15 +15,11 @@ const {
   notFound
 } = require("./middleware/errorMiddleware");
 
-dotenv.config();
-
 const app = express();
-
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
-
 
 app.get("/health", (req, res) => {
   res.status(200).json({
@@ -30,17 +28,12 @@ app.get("/health", (req, res) => {
   });
 });
 
-
 app.use("/api/auth", authRoute);
 app.use("/api/users", userRoute);
 app.use("/api/requests", requestRoute);
 
-
 app.use(notFound);
-
-
 app.use(errorMiddleware);
-
 
 const PORT = process.env.PORT || 5000;
 
@@ -58,3 +51,4 @@ const startServer = async () => {
 };
 
 startServer();
+S
